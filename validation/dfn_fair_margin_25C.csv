@@ -1,0 +1,81 @@
+cell,charger,time_min,min_anode_mV,max_V
+1,"PlateGuard",64.70,31.22,4.0480
+2,"PlateGuard",64.60,34.69,4.0411
+3,"PlateGuard",65.87,37.97,4.0545
+4,"PlateGuard",65.50,40.40,4.0469
+5,"PlateGuard",66.60,24.99,4.0593
+6,"PlateGuard",68.52,29.43,4.0708
+7,"PlateGuard",67.65,32.71,4.0659
+8,"PlateGuard",67.43,35.59,4.0609
+9,"PlateGuard",70.97,38.93,4.0806
+10,"PlateGuard",73.90,23.56,4.0888
+11,"PlateGuard",68.92,26.91,4.0729
+12,"PlateGuard",70.03,30.60,4.0865
+13,"PlateGuard",69.33,34.86,4.0760
+14,"PlateGuard",69.60,37.50,4.0737
+15,"PlateGuard",73.52,22.79,4.1029
+16,"PlateGuard",71.85,26.06,4.0957
+17,"PlateGuard",70.10,36.34,4.0847
+18,"PlateGuard",72.63,39.71,4.1034
+19,"PlateGuard",63.95,43.31,4.0379
+20,"PlateGuard",65.62,28.85,4.0494
+21,"PlateGuard",68.93,32.78,4.0625
+22,"PlateGuard",65.27,35.89,4.0448
+23,"PlateGuard",65.12,38.56,4.0401
+24,"PlateGuard",66.07,40.68,4.0528
+25,"PlateGuard",67.85,21.66,4.0676
+26,"PlateGuard",66.70,27.50,4.0594
+27,"PlateGuard",70.02,32.33,4.0793
+28,"PlateGuard",68.73,34.90,4.0728
+29,"PlateGuard",68.10,37.37,4.0672
+30,"PlateGuard",75.97,21.98,4.0987
+31,"PlateGuard",72.33,25.77,4.0903
+32,"PlateGuard",71.20,28.82,4.0853
+33,"PlateGuard",70.55,32.08,4.0870
+34,"PlateGuard",69.65,41.33,4.0744
+35,"PlateGuard",70.40,26.36,4.0890
+36,"PlateGuard",74.10,30.97,4.1074
+37,"PlateGuard",71.80,34.13,4.0989
+38,"PlateGuard",63.92,38.21,4.0354
+39,"PlateGuard",65.17,42.37,4.0459
+40,"PlateGuard",66.53,27.51,4.0558
+1,"fixed back-off",62.47,30.09,4.0447
+2,"fixed back-off",62.30,32.94,4.0386
+3,"fixed back-off",63.75,39.00,4.0510
+4,"fixed back-off",63.35,39.92,4.0443
+5,"fixed back-off",64.83,22.71,4.0559
+6,"fixed back-off",67.80,30.91,4.0668
+7,"fixed back-off",66.15,31.25,4.0620
+8,"fixed back-off",65.77,33.46,4.0572
+9,"fixed back-off",70.42,40.51,4.0767
+10,"fixed back-off",73.52,25.59,4.0847
+11,"fixed back-off",67.15,24.30,4.0694
+12,"fixed back-off",68.92,29.12,4.0820
+13,"fixed back-off",67.60,34.15,4.0729
+14,"fixed back-off",67.87,36.69,4.0699
+15,"fixed back-off",73.03,24.71,4.0981
+16,"fixed back-off",70.60,23.99,4.0921
+17,"fixed back-off",68.47,36.50,4.0808
+18,"fixed back-off",72.05,41.41,4.0994
+19,"fixed back-off",61.68,43.38,4.0350
+20,"fixed back-off",63.87,25.70,4.0461
+21,"fixed back-off",68.32,34.62,4.0587
+22,"fixed back-off",63.02,33.53,4.0418
+23,"fixed back-off",62.87,36.19,4.0373
+24,"fixed back-off",63.93,38.97,4.0490
+25,"fixed back-off",66.28,18.11,4.0640
+26,"fixed back-off",64.67,24.32,4.0560
+27,"fixed back-off",69.48,34.13,4.0747
+28,"fixed back-off",67.68,34.50,4.0689
+29,"fixed back-off",66.37,36.03,4.0630
+30,"fixed back-off",75.83,23.99,4.0937
+31,"fixed back-off",71.78,27.82,4.0858
+32,"fixed back-off",69.97,26.51,4.0810
+33,"fixed back-off",68.95,31.19,4.0832
+34,"fixed back-off",67.95,42.10,4.0706
+35,"fixed back-off",68.93,24.49,4.0857
+36,"fixed back-off",73.73,32.92,4.1033
+37,"fixed back-off",70.50,34.25,4.0947
+38,"fixed back-off",61.57,35.56,4.0324
+39,"fixed back-off",63.00,43.92,4.0421
+40,"fixed back-off",64.93,25.41,4.0521

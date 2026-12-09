@@ -1,0 +1,8 @@
+[
+  {"id": "r1-cc-1p5C", "rationale": "Reference: single 1.5C stage, CV taper at 4.2 V. Shows where a plain fast CC-CV breaks.", "socBreak": [0.10], "cRate": [1.5]},
+  {"id": "r1-step-3-2-1", "rationale": "Anode OCP is high at low SOC, so plating margin is largest early: start at 3C and step down as the anode fills.", "socBreak": [0.10, 0.30, 0.55], "cRate": [3.0, 2.0, 1.0]},
+  {"id": "r1-step-2p5-2-1p5-1", "rationale": "Gentler start than r1-step-3-2-1 to limit the early temperature rise, then a longer mid-SOC plateau.", "socBreak": [0.10, 0.30, 0.50, 0.65], "cRate": [2.5, 2.0, 1.5, 1.0]},
+  {"id": "r1-graphite-stage", "rationale": "Graphite staging: the OCP plateau near 0.09 V starts around 50-60 % SOC, where margin collapses. Hold 2.5C until 45 %, then drop sharply.", "socBreak": [0.10, 0.45, 0.60], "cRate": [2.5, 1.3, 0.9]},
+  {"id": "r1-six-stage", "rationale": "Finer staircase that approximates a smooth decreasing current, the shape optimal-control papers report (current roughly falls as plating margin shrinks).", "socBreak": [0.10, 0.20, 0.35, 0.50, 0.62, 0.72], "cRate": [3.0, 2.6, 2.1, 1.6, 1.2, 0.9]},
+  {"id": "r1-thermal-first", "rationale": "Hypothesis: at 35 degC the 45 degC core limit binds before plating, so cap at 2C and keep it long.", "socBreak": [0.10, 0.55, 0.70], "cRate": [2.0, 1.4, 1.0]}
+]

@@ -1,0 +1,8 @@
+[
+  {"id": "r2-burst-plateau", "rationale": "35 degC runs hot at SOC 0.45-0.55 because heat builds up over the ~8 min thermal time constant. Use the cold start for a short 2.7C burst, then a 1.7C thermal plateau, then step below 1C after 65 % where the 25 degC plating margin was smallest.", "socBreak": [0.10, 0.20, 0.50, 0.65, 0.74], "cRate": [2.7, 1.7, 1.4, 1.0, 0.8]},
+  {"id": "r2-six-trimmed", "rationale": "Round-1 winner r1-six-stage was only 5 K too hot at 35 degC and 4 mV short on margin at 72 %. Trim the mid stages by ~15 % and the last two stages by ~15 %.", "socBreak": [0.10, 0.20, 0.35, 0.50, 0.62, 0.72], "cRate": [2.9, 2.2, 1.7, 1.4, 1.05, 0.8]},
+  {"id": "r2-smooth-taper", "rationale": "Smooth taper. 3C stage at SOC 0.30 hurt the margin (3.1 mV in r1-step-3-2-1), so shorten the first stage to 0.25 at 2.5C.", "socBreak": [0.10, 0.25, 0.45, 0.62, 0.72], "cRate": [2.5, 1.8, 1.5, 1.1, 0.85]},
+  {"id": "r2-front-loaded", "rationale": "Front-load harder at the lowest SOC, where the anode OCP is highest (more plating margin), then fall quickly to the thermally sustainable level.", "socBreak": [0.10, 0.18, 0.30, 0.48, 0.64, 0.74], "cRate": [2.8, 2.3, 1.6, 1.35, 1.0, 0.8]},
+  {"id": "r2-mid-heavy", "rationale": "Alternative hypothesis: keep the early current moderate (less early heat) so a higher mid-SOC current is thermally allowed.", "socBreak": [0.10, 0.30, 0.55, 0.68, 0.76], "cRate": [2.0, 1.8, 1.3, 0.95, 0.8]},
+  {"id": "r2-safe-anchor", "rationale": "Conservative anchor to confirm the feasible region exists: modest currents everywhere.", "socBreak": [0.10, 0.30, 0.60, 0.72], "cRate": [2.2, 1.5, 1.0, 0.75]}
+]

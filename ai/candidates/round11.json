@@ -1,0 +1,4 @@
+[
+  {"id": "r11-a", "rationale": "r10-a (53.3 min) still has slack in stage 2 (1.3 mV, so 1.15 -> 1.17C) and in stage 5, whose minimum sits at its start and is set by stage 4. Raise stage 5 further to 0.55C and keep the 0.48C tail.", "socBreak": [0.10, 0.21, 0.30, 0.50, 0.62, 0.70], "cRate": [1.55, 1.17, 0.93, 0.82, 0.55, 0.48]},
+  {"id": "r11-b", "rationale": "Bolder stage 5 (0.60C), with the tail trimmed to 0.47C to absorb the extra lithium gradient it leaves.", "socBreak": [0.10, 0.21, 0.30, 0.50, 0.62, 0.70], "cRate": [1.55, 1.17, 0.93, 0.82, 0.6, 0.47]}
+]

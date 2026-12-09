@@ -1,0 +1,124 @@
+cell,charger,time_min,min_anode_mV,max_V
+0,"estimator, 30 mV",79.32,49.04,4.0405
+0,"estimator, 9 mV + 35 % R",71.10,38.92,4.0623
+0,"six-stage table, slowed",83.42,45.50,4.0491
+1,"estimator, 30 mV",74.77,43.11,4.0209
+1,"estimator, 9 mV + 35 % R",67.97,33.95,4.0429
+1,"six-stage table, slowed",83.42,41.49,4.0275
+2,"estimator, 30 mV",74.57,46.12,4.0158
+2,"estimator, 9 mV + 35 % R",67.83,37.23,4.0362
+2,"six-stage table, slowed",83.40,44.70,4.0224
+3,"estimator, 30 mV",76.43,50.68,4.0265
+3,"estimator, 9 mV + 35 % R",69.20,40.81,4.0483
+3,"six-stage table, slowed",83.40,47.47,4.0333
+4,"estimator, 30 mV",75.90,52.45,4.0211
+4,"estimator, 9 mV + 35 % R",68.80,42.83,4.0421
+4,"six-stage table, slowed",83.40,49.67,4.0277
+5,"estimator, 30 mV",77.72,36.05,4.0329
+5,"estimator, 9 mV + 35 % R",69.90,27.79,4.0541
+5,"six-stage table, slowed",83.42,35.49,4.0407
+6,"estimator, 30 mV",80.00,41.07,4.0408
+6,"estimator, 9 mV + 35 % R",71.57,32.11,4.0646
+6,"six-stage table, slowed",83.40,39.34,4.0498
+7,"estimator, 30 mV",79.23,43.79,4.0381
+7,"estimator, 9 mV + 35 % R",70.93,35.60,4.0602
+7,"six-stage table, slowed",83.40,42.61,4.0458
+8,"estimator, 30 mV",78.75,45.78,4.0346
+8,"estimator, 9 mV + 35 % R",70.68,38.04,4.0555
+8,"six-stage table, slowed",83.40,45.14,4.0423
+9,"estimator, 30 mV",83.02,51.51,4.0489
+9,"estimator, 9 mV + 35 % R",73.95,41.37,4.0746
+9,"six-stage table, slowed",83.42,47.47,4.0595
+10,"estimator, 30 mV",86.42,35.40,4.0587
+10,"estimator, 9 mV + 35 % R",76.85,26.38,4.0834
+10,"six-stage table, slowed",83.40,30.23,4.0694
+11,"estimator, 30 mV",81.07,37.48,4.0468
+11,"estimator, 9 mV + 35 % R",72.38,30.02,4.0675
+11,"six-stage table, slowed",83.42,34.29,4.0551
+12,"estimator, 30 mV",82.75,41.60,4.0559
+12,"estimator, 9 mV + 35 % R",73.45,33.63,4.0799
+12,"six-stage table, slowed",83.42,36.36,4.0667
+13,"estimator, 30 mV",81.82,46.48,4.0490
+13,"estimator, 9 mV + 35 % R",72.87,37.70,4.0708
+13,"six-stage table, slowed",83.42,41.37,4.0581
+14,"estimator, 30 mV",82.13,48.53,4.0485
+14,"estimator, 9 mV + 35 % R",73.13,40.06,4.0685
+14,"six-stage table, slowed",83.42,42.53,4.0567
+15,"estimator, 30 mV",87.03,35.14,4.0727
+15,"estimator, 9 mV + 35 % R",76.70,25.79,4.0967
+15,"six-stage table, slowed",83.42,25.22,4.0846
+16,"estimator, 30 mV",85.40,36.71,4.0676
+16,"estimator, 9 mV + 35 % R",75.37,29.09,4.0899
+16,"six-stage table, slowed",83.40,26.65,4.0785
+17,"estimator, 30 mV",82.88,49.02,4.0583
+17,"estimator, 9 mV + 35 % R",73.63,38.95,4.0790
+17,"six-stage table, slowed",83.42,44.80,4.0679
+18,"estimator, 30 mV",86.00,52.14,4.0735
+18,"estimator, 9 mV + 35 % R",75.98,42.21,4.0979
+18,"six-stage table, slowed",83.42,46.65,4.0855
+19,"estimator, 30 mV",73.70,54.71,4.0120
+19,"estimator, 9 mV + 35 % R",67.18,45.61,4.0321
+19,"six-stage table, slowed",83.42,52.11,4.0177
+20,"estimator, 30 mV",76.10,39.22,4.0219
+20,"estimator, 9 mV + 35 % R",68.77,31.47,4.0434
+20,"six-stage table, slowed",83.42,39.27,4.0293
+21,"estimator, 30 mV",79.73,46.18,4.0320
+21,"estimator, 9 mV + 35 % R",71.73,35.50,4.0564
+21,"six-stage table, slowed",83.42,42.75,4.0404
+22,"estimator, 30 mV",75.68,46.40,4.0190
+22,"estimator, 9 mV + 35 % R",68.60,38.54,4.0392
+22,"six-stage table, slowed",83.42,45.55,4.0260
+23,"estimator, 30 mV",75.55,48.76,4.0164
+23,"estimator, 9 mV + 35 % R",68.47,40.94,4.0353
+23,"six-stage table, slowed",83.42,47.98,4.0226
+24,"estimator, 30 mV",76.90,51.65,4.0255
+24,"estimator, 9 mV + 35 % R",69.45,43.29,4.0466
+24,"six-stage table, slowed",83.38,49.88,4.0327
+25,"estimator, 30 mV",79.52,31.72,4.0394
+25,"estimator, 9 mV + 35 % R",71.20,24.62,4.0617
+25,"six-stage table, slowed",83.40,31.85,4.0478
+26,"estimator, 30 mV",77.95,37.47,4.0341
+26,"estimator, 9 mV + 35 % R",70.13,30.62,4.0539
+26,"six-stage table, slowed",83.40,38.02,4.0409
+27,"estimator, 30 mV",82.07,45.44,4.0484
+27,"estimator, 9 mV + 35 % R",73.05,34.77,4.0733
+27,"six-stage table, slowed",83.42,41.42,4.0586
+28,"estimator, 30 mV",80.82,45.80,4.0441
+28,"estimator, 9 mV + 35 % R",72.05,37.24,4.0674
+28,"six-stage table, slowed",83.42,43.63,4.0532
+29,"estimator, 30 mV",79.97,48.36,4.0405
+29,"estimator, 9 mV + 35 % R",71.53,40.03,4.0617
+29,"six-stage table, slowed",83.40,46.00,4.0487
+30,"estimator, 30 mV",88.90,37.13,4.0657
+30,"estimator, 9 mV + 35 % R",78.93,25.08,4.0921
+30,"six-stage table, slowed",83.42,27.36,4.0785
+31,"estimator, 30 mV",85.25,37.73,4.0598
+31,"estimator, 9 mV + 35 % R",75.43,28.63,4.0845
+31,"six-stage table, slowed",83.40,31.36,4.0708
+32,"estimator, 30 mV",84.25,39.37,4.0562
+32,"estimator, 9 mV + 35 % R",74.63,31.70,4.0792
+32,"six-stage table, slowed",83.40,32.70,4.0664
+33,"estimator, 30 mV",83.63,44.01,4.0583
+33,"estimator, 9 mV + 35 % R",74.15,34.95,4.0814
+33,"six-stage table, slowed",83.40,35.72,4.0687
+34,"estimator, 30 mV",82.10,53.32,4.0493
+34,"estimator, 9 mV + 35 % R",73.15,43.70,4.0692
+34,"six-stage table, slowed",83.40,49.46,4.0578
+35,"estimator, 30 mV",83.20,38.18,4.0628
+35,"estimator, 9 mV + 35 % R",73.93,29.16,4.0842
+35,"six-stage table, slowed",83.40,33.78,4.0725
+36,"estimator, 30 mV",87.48,44.70,4.0759
+36,"estimator, 9 mV + 35 % R",77.20,33.65,4.1018
+36,"six-stage table, slowed",83.42,36.64,4.0893
+37,"estimator, 30 mV",85.32,46.98,4.0700
+37,"estimator, 9 mV + 35 % R",75.37,36.67,4.0933
+37,"six-stage table, slowed",83.40,40.00,4.0816
+38,"estimator, 30 mV",73.63,48.29,4.0105
+38,"estimator, 9 mV + 35 % R",67.15,40.58,4.0304
+38,"six-stage table, slowed",83.42,47.86,4.0163
+39,"estimator, 30 mV",75.42,54.11,4.0181
+39,"estimator, 9 mV + 35 % R",68.45,44.82,4.0395
+39,"six-stage table, slowed",83.42,51.33,4.0247
+40,"estimator, 30 mV",77.43,38.91,4.0282
+40,"estimator, 9 mV + 35 % R",69.73,30.29,4.0501
+40,"six-stage table, slowed",83.40,37.94,4.0352

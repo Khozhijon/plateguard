@@ -1,0 +1,4 @@
+[
+  {"id": "r10-a", "rationale": "Round 9: the tail margin is not linear in current. It collapses at SOC 0.80 at 0.50C (8.2 mV) but has 13.6 mV at 0.46C. Stage 5 stayed at 13.1 mV even at 0.52C because its minimum is at the stage start, so keep 0.52C there and take the tail half-way: 0.48C.", "socBreak": [0.10, 0.21, 0.30, 0.50, 0.62, 0.70], "cRate": [1.55, 1.15, 0.93, 0.82, 0.52, 0.48]},
+  {"id": "r10-b", "rationale": "Safer variant: stage 5 at 0.52C, tail kept at the proven 0.46C.", "socBreak": [0.10, 0.21, 0.30, 0.50, 0.62, 0.70], "cRate": [1.55, 1.15, 0.93, 0.82, 0.52, 0.46]}
+]

@@ -1,0 +1,6 @@
+[
+ {"id":"r5a_oldbins","rationale":"Refined measured limits on the old bins (fallback)","socBreak":[0.10,0.20,0.32,0.44,0.56,0.68],"cRate":[1.003,0.647,0.540,0.511,0.338,0.279]},
+ {"id":"r5b_cliff61","rationale":"One shelf stage to 54 %, cliff split at 61 % and 68 %","socBreak":[0.10,0.20,0.32,0.54,0.61,0.68],"cRate":[1.003,0.647,0.524,0.420,0.338,0.279]},
+ {"id":"r5c_cliff60","rationale":"Cliff split slightly earlier","socBreak":[0.10,0.20,0.32,0.54,0.60,0.67],"cRate":[1.003,0.647,0.524,0.436,0.344,0.279]},
+ {"id":"r5d_cliff70","rationale":"Cliff split later, shorter final stage","socBreak":[0.10,0.20,0.32,0.55,0.62,0.70],"cRate":[1.003,0.647,0.517,0.408,0.311,0.279]}
+]

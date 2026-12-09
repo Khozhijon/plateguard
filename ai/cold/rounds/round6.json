@@ -1,0 +1,6 @@
+[
+ {"id":"r6a_cliffpush","rationale":"Take the measured cliff slack, breaks 54/60/67 %","socBreak":[0.10,0.20,0.32,0.54,0.60,0.67],"cRate":[1.004,0.647,0.529,0.444,0.359,0.279]},
+ {"id":"r6b_s1_22","rationale":"r6a with stage 1 held to 22 %","socBreak":[0.10,0.22,0.32,0.54,0.60,0.67],"cRate":[0.980,0.646,0.529,0.444,0.359,0.279]},
+ {"id":"r6c_s1_24","rationale":"r6a with stage 1 held to 24 %","socBreak":[0.10,0.24,0.32,0.54,0.60,0.67],"cRate":[0.950,0.645,0.529,0.444,0.359,0.279]},
+ {"id":"r6d_s1_26","rationale":"r6a with stage 1 held to 26 %","socBreak":[0.10,0.26,0.32,0.54,0.60,0.67],"cRate":[0.905,0.645,0.529,0.444,0.359,0.279]}
+]

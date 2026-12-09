@@ -1,0 +1,6 @@
+[
+ {"id":"r4a_even_up","rationale":"r3a with stages 2, 4, 6 raised moderately","socBreak":[0.10,0.20,0.32,0.44,0.56,0.68],"cRate":[1.003,0.630,0.542,0.497,0.338,0.295]},
+ {"id":"r4b_even_up2","rationale":"Stages 2, 4, 6 raised further to find their own limits","socBreak":[0.10,0.20,0.32,0.44,0.56,0.68],"cRate":[1.003,0.655,0.542,0.510,0.338,0.320]},
+ {"id":"r4c_shift","rationale":"Shorter stage 2 and longer shelf, raised tail","socBreak":[0.10,0.20,0.27,0.43,0.55,0.68],"cRate":[1.003,0.690,0.552,0.500,0.338,0.300]},
+ {"id":"r4d_latetail","rationale":"Longer stage 4, later stage 5 and 6 starts","socBreak":[0.10,0.20,0.32,0.46,0.59,0.70],"cRate":[1.003,0.640,0.540,0.475,0.328,0.295]}
+]

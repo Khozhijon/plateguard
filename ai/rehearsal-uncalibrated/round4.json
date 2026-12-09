@@ -1,0 +1,6 @@
+[
+  {"id": "r4-six-pushed", "rationale": "r3-six-fine has slack on both limits (12.7 mV margin, 44.8 degC). Push the mid stages ~3 % and the tail 0.78->0.83C.", "socBreak": [0.10, 0.15, 0.35, 0.55, 0.66, 0.73], "cRate": [3.0, 1.8, 1.6, 1.35, 1.0, 0.83]},
+  {"id": "r4-burst-plateau-c", "rationale": "r3-burst-plateau-b is tight on both limits (10.3 mV, 45.2 degC). Only the 4th stage has room: 1.0->1.05C.", "socBreak": [0.10, 0.20, 0.50, 0.65, 0.73], "cRate": [2.6, 1.65, 1.4, 1.05, 0.8]},
+  {"id": "r4-six-late-tail", "rationale": "Like r4-six-pushed but start the 0.82C tail one SOC point later (0.74).", "socBreak": [0.10, 0.15, 0.35, 0.55, 0.66, 0.74], "cRate": [3.0, 1.8, 1.6, 1.35, 1.02, 0.82]},
+  {"id": "r4-six-reshaped", "rationale": "Shift heat from the second stage into the 0.36-0.64 range where the 35 degC case still had room.", "socBreak": [0.10, 0.16, 0.36, 0.52, 0.64, 0.73], "cRate": [3.0, 1.75, 1.6, 1.4, 1.05, 0.8]}
+]

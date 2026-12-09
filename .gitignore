@@ -1,0 +1,9 @@
+*.asv
+*.slxc
+slprj/
+*.autosave
+.DS_Store
+__pycache__/
+.venv/
+octave-workspace
+.claude/

@@ -1,0 +1,5 @@
+[
+  {"id": "r12-tail", "rationale": "r11-a's per-stage minima at 25 degC are [10.1 10.9 9.6 9.8 10.2 10.5] mV. The tail has 0.5 mV of slack and costs about 1 mV per 0.01C: raise it 0.48 -> 0.49C and change nothing else.", "socBreak": [0.10, 0.21, 0.30, 0.50, 0.62, 0.70], "cRate": [1.55, 1.17, 0.93, 0.82, 0.55, 0.49]},
+  {"id": "r12-stage2", "rationale": "Stage 2 has the most slack (0.9 mV): raise it 1.17 -> 1.19C. It is a short stage, so the time gain should be small.", "socBreak": [0.10, 0.21, 0.30, 0.50, 0.62, 0.70], "cRate": [1.55, 1.19, 0.93, 0.82, 0.55, 0.48]},
+  {"id": "r12-both", "rationale": "Both changes plus stage 5 at 0.56C. This tests whether the slacks add up or whether the extra lithium gradient from stage 2 eats the margin of the later stages.", "socBreak": [0.10, 0.21, 0.30, 0.50, 0.62, 0.70], "cRate": [1.55, 1.19, 0.93, 0.82, 0.56, 0.49]}
+]

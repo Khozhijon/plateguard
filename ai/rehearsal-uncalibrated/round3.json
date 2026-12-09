@@ -1,0 +1,8 @@
+[
+  {"id": "r3-thermal-hold", "rationale": "Round 2 shows the problem is thermal at 35 degC (peaks at the end of the first stage) plus plating at 25 degC above 70 % SOC. The ideal shape is: burst until the core nears 45 degC, then a current that holds it there, then a <=0.8C tail. Approximate it with 5 stages.", "socBreak": [0.10, 0.19, 0.45, 0.62, 0.71], "cRate": [2.6, 1.65, 1.45, 1.05, 0.8]},
+  {"id": "r3-burst-plateau-b", "rationale": "r2-burst-plateau missed only by 0.2 K. Trim the burst 2.7->2.6C and the plateau 1.7->1.65C, keep the 0.8C tail but start it at 0.73.", "socBreak": [0.10, 0.20, 0.50, 0.65, 0.73], "cRate": [2.6, 1.65, 1.4, 1.0, 0.78]},
+  {"id": "r3-short-3C", "rationale": "A shorter but stronger 3C burst (to 16 %) stores less heat than a longer 2.6C one, then a long 1.5-1.7C plateau.", "socBreak": [0.10, 0.16, 0.40, 0.58, 0.68, 0.74], "cRate": [3.0, 1.7, 1.5, 1.2, 0.9, 0.75]},
+  {"id": "r3-even-plateau", "rationale": "Lower burst, longer and flatter plateau: tests whether a constant heat rate beats a burst.", "socBreak": [0.10, 0.22, 0.48, 0.64, 0.72], "cRate": [2.4, 1.7, 1.45, 1.0, 0.78]},
+  {"id": "r3-six-fine", "rationale": "Finer staircase following the thermal-hold idea more closely, with the plating-safe tail.", "socBreak": [0.10, 0.15, 0.35, 0.55, 0.66, 0.73], "cRate": [3.0, 1.8, 1.55, 1.3, 0.95, 0.78]},
+  {"id": "r3-four-stage", "rationale": "Simplest feasible-looking 4-stage shape, for a charger that supports few stages.", "socBreak": [0.10, 0.25, 0.55, 0.70], "cRate": [2.3, 1.6, 1.2, 0.8]}
+]

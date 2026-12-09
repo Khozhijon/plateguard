@@ -1,0 +1,6 @@
+[
+  {"id": "r6-r5c-rescored", "rationale": "Model v3: the DFN replay showed that r5-c plates in the DFN (-31 mV), so Rsep was recalibrated conservatively (9.4 -> 14 mOhm). Re-score the old winner first to get its per-stage margins on the new model.", "socBreak": [0.10, 0.21, 0.30, 0.50, 0.62, 0.70], "cRate": [2.1, 1.58, 1.3, 1.15, 0.68, 0.6]},
+  {"id": "r6-scaled-80", "rationale": "The extra 4.6 mOhm costs I*4.6 mOhm of margin (~48 mV at 2.1C). With dm/dI now ~0.025 V/A, every stage needs roughly -20 % current. Scale all stages by 0.8.", "socBreak": [0.10, 0.21, 0.30, 0.50, 0.62, 0.70], "cRate": [1.68, 1.26, 1.04, 0.92, 0.54, 0.48]},
+  {"id": "r6-scaled-75", "rationale": "Same, scaled by 0.75 as a safety anchor.", "socBreak": [0.10, 0.21, 0.30, 0.50, 0.62, 0.70], "cRate": [1.58, 1.19, 0.98, 0.86, 0.51, 0.45]},
+  {"id": "r6-shape", "rationale": "Not a uniform scale: the first stage loses most margin (highest current), so cut it more (2.1 -> 1.7C) and the low-current tail less.", "socBreak": [0.10, 0.21, 0.30, 0.50, 0.62, 0.70], "cRate": [1.7, 1.25, 1.0, 0.9, 0.55, 0.5]}
+]

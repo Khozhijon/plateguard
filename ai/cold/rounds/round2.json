@@ -1,0 +1,6 @@
+[
+ {"id":"r2a_interp","rationale":"Per-bin 10 mV currents interpolated from round 1","socBreak":[0.10,0.20,0.32,0.44,0.56,0.68],"cRate":[1.0,0.60,0.49,0.45,0.29,0.23]},
+ {"id":"r2b_boost15","rationale":"1.5C for the first 3 % SOC, middle bins merged to free a stage","socBreak":[0.10,0.13,0.20,0.32,0.56,0.68],"cRate":[1.5,0.95,0.60,0.46,0.29,0.23]},
+ {"id":"r2c_edges","rationale":"Bin edges moved to follow where the limit current changes fastest","socBreak":[0.10,0.18,0.27,0.52,0.62,0.71],"cRate":[1.05,0.68,0.49,0.37,0.28,0.23]},
+ {"id":"r2d_midpush","rationale":"Probe above the estimate after bin 1 to measure local slope and heating benefit","socBreak":[0.10,0.20,0.32,0.44,0.56,0.68],"cRate":[1.0,0.72,0.60,0.52,0.40,0.32]}
+]

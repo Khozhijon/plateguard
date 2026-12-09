@@ -1,0 +1,5 @@
+[
+  {"id": "r5-a", "rationale": "Strict re-scoring leaves r4-six-pushed as the leader (45.2 degC, 10.7 mV). The temperature at 35 degC peaks at SOC 0.55, the end of stage 3, so stage 3 cannot grow. The 25 degC margin has 0.7 mV left, so the 1.0C stage 5 can go to 1.03C.", "socBreak": [0.10, 0.15, 0.35, 0.55, 0.66, 0.73], "cRate": [3.0, 1.8, 1.6, 1.35, 1.03, 0.83]},
+  {"id": "r5-b", "rationale": "Move heat earlier: a slightly longer 3C burst (to 0.16) while the cell is still cool, with stage 2 trimmed to keep the 0.55 peak unchanged.", "socBreak": [0.10, 0.16, 0.35, 0.55, 0.66, 0.73], "cRate": [3.0, 1.75, 1.6, 1.35, 1.0, 0.83]},
+  {"id": "r5-c", "rationale": "Stage 4 (0.55-0.66) starts after the thermal peak, so the cell is cooling. Raise it 1.35 -> 1.42C.", "socBreak": [0.10, 0.15, 0.35, 0.55, 0.66, 0.73], "cRate": [3.0, 1.8, 1.6, 1.42, 1.0, 0.83]}
+]

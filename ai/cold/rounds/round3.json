@@ -1,0 +1,6 @@
+[
+ {"id":"r3a_equal","rationale":"Same bins as r2a, currents interpolated between r2a and r2d to 10 mV","socBreak":[0.10,0.20,0.32,0.44,0.56,0.68],"cRate":[1.0,0.60,0.535,0.485,0.338,0.270]},
+ {"id":"r3b_corners","rationale":"Breakpoints at the corners of the limit curve, one long shelf stage","socBreak":[0.10,0.20,0.28,0.53,0.62,0.71],"cRate":[1.0,0.645,0.51,0.405,0.31,0.265]},
+ {"id":"r3c_early","rationale":"Earlier first two breaks with higher currents to test the steep region","socBreak":[0.10,0.17,0.24,0.51,0.60,0.70],"cRate":[1.08,0.76,0.52,0.425,0.325,0.265]},
+ {"id":"r3d_tail","rationale":"Only one stage for the steep region and shelf edge, four stages for the tail","socBreak":[0.10,0.21,0.52,0.60,0.67,0.735],"cRate":[0.98,0.515,0.425,0.35,0.30,0.265]}
+]

@@ -1,0 +1,5 @@
+[
+  {"id": "r7-a", "rationale": "Per-stage margins of r6-scaled-80 at 25 degC: [-1.0 0.1 0.7 1.1 4.2 11.1] mV, so the deficits to +10 mV are [11 10 9.3 8.9 5.8 -1.1] mV. Comparing r6-shape with r6-scaled-75 gives ~17 mV per A (~0.085 C per 7 mV). Cut stages by [0.13 0.12 0.11 0.10 0.07 0] C, and raise the tail slightly because it has 1 mV to spare.", "socBreak": [0.10, 0.21, 0.30, 0.50, 0.62, 0.70], "cRate": [1.55, 1.14, 0.93, 0.82, 0.47, 0.49]},
+  {"id": "r7-b", "rationale": "Lower early stages leave a flatter lithium profile in the particle, which also helps the later stages. So cut stages 2-5 a bit less than the per-stage estimate.", "socBreak": [0.10, 0.21, 0.30, 0.50, 0.62, 0.70], "cRate": [1.55, 1.16, 0.95, 0.84, 0.49, 0.49]},
+  {"id": "r7-c", "rationale": "Keep a slightly stronger first stage (1.6C) and compensate in stage 2.", "socBreak": [0.10, 0.21, 0.30, 0.50, 0.62, 0.70], "cRate": [1.6, 1.12, 0.93, 0.82, 0.47, 0.48]}
+]

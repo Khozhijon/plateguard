@@ -4,9 +4,11 @@
 
 <!-- VIDEO: https://youtu.be/... (added at submission) -->
 
-Charging a lithium-ion cell fast risks **lithium plating** on the anode, and a charger cannot measure it. PlateGuard is a Simulink charger that **estimates** the anode potential from current, voltage and temperature, and slows down only as much as safety needs.
+Charge a battery too fast and metal lithium grows inside it (**lithium plating**). PlateGuard is a simulated charger that **estimates** when that is about to happen, from current, voltage and temperature, and eases off only then. It is shown in Simulink (the cell and the estimator run as MATLAB Function blocks). In simulation it charges 39 to 42 % faster than the safest constant current, and none of 1000 test cells plates. **It is not yet safe for worn cells** (see below).
 
-**The main idea: the safety margin should follow the current.** What a charger does not know about a cell (its resistance, how fast lithium moves in it) distorts the anode potential in proportion to the current (lost capacity and a wrong starting charge do not: see [section 6](#6-limits)). So instead of a fixed margin we keep
+*Words used on this page:* **anode potential** = the danger signal (plating starts below 0 mV); **back-off** = the safety distance kept above the floor; **DFN** = a more detailed physics model used as an independent check; **plate** = a simulated cell that goes below 0 mV.
+
+**The main idea: the safety margin should follow the current.** What a charger does not know about a cell (its resistance, how fast lithium moves in it) distorts the anode potential, in our simulated cells, in proportion to the current (lost capacity and a wrong starting charge do not: see [section 6](#6-limits)). So instead of a fixed margin we keep
 
 `required anode potential = 10 mV (floor) + back-off`, with `back-off = 9 mV + 0.35 × (modelled anode resistance) × current`
 
@@ -19,15 +21,28 @@ When this page says a "fixed 30 mV" or "46 mV" margin, it means the back-off: th
 | Charger | 25 °C | Cells that plate | 10 °C | Cells that plate |
 |---|---|---|---|---|
 | Constant current, as fast as is safe | 110.5 min | 0 | 195.2 min | 0 |
-| A step table made for that temperature, slowed until safe | 83.4 min | 2 | 130.2 min | 0 |
+| A step table made for that temperature, slowed until safe on the tuning cells | 83.4 min | 2 | 130.2 min | 0 |
 | Estimator with a fixed 46 mV back-off (as safe on the tuning cells) | 101.5 min | 0 | 177.4 min | 0 |
 | **PlateGuard** | **67.6 min** | **0** | **113.5 min** | **0** |
+
+*Lower minutes are faster; "cells that plate" is out of 1000.* This holds for cells inside the tested spread (up to about 8 % lost anode capacity); beyond that see the worn-cell table in section 3.1.
 
 That is **39 to 42 % quicker than safe constant current** and **13 to 19 % quicker than a table built for each temperature**, from one charger with one setting. All of this is simulation; nothing has been tested on a real cell.
 
 ![Simulink Scope: sensors-only charging of a worn cell](docs/observer_scope.jpg)
 
 *`FastChargeObserver.slx` charging a worn cell the charger knows nothing about. Third plot: the estimated anode potential and the true one. The gap is the estimation error that the margin has to cover.*
+
+**Where to look, by judging criterion**
+
+| Criterion | Start here |
+|---|---|
+| MATLAB and Simulink | `simulink/build_observer_model.m`, `src/fleet_sim.m`, `src/charger_law.m`, `loop_stability.m`, `tests/run_tests.m` |
+| Real-world relevance | section 3.2 (physics-model check) and section 6 (limits, worn cells) |
+| Novelty | section 5 (a measured comparison, including a null result) |
+| Code and documentation | `tests/run_tests.m` (24 checks), `results/`, `validation/README.md` |
+| Generative AI | `ai/GENAI-USAGE.md`, `ai/AGENT-LOG.md`, `ai/MARGIN-LOG.md` |
+| Video | the link at the top (timestamps are in the video description) |
 
 ## 1. The problem
 
@@ -98,7 +113,7 @@ The same charger (a Python copy, checked against MATLAB by `validation/check_por
 | Estimator with a fixed 30 mV margin | 80.4 min | 131.4 min |
 | Six-stage table made for that temperature, slowed as in 3.1 | 83.4 min | 130.2 min |
 
-No cell plates with any of the three. These settings were all chosen on the design model, which is more cautious than the DFN (even the worst cell stays 23 mV or more above zero), so this table is a safety check and not a measure of who is fastest. Tables: [25 °C](validation/dfn_closed_loop_25C.md), [10 °C](validation/dfn_closed_loop_10C.md). These runs are isothermal, and in this DFN parameter set only the reaction rates slow down in the cold, not diffusion, so the 10 °C column flatters every charger.
+No cell plates with any of the three. These settings were all chosen on the design model, which is more cautious than the DFN (even the worst cell stays about 23 mV above zero), so this table is a safety check and not a measure of who is fastest. Tables: [25 °C](validation/dfn_closed_loop_25C.md), [10 °C](validation/dfn_closed_loop_10C.md). These runs are isothermal, and in this DFN parameter set only the reaction rates slow down in the cold, not diffusion, so the 10 °C column flatters every charger.
 
 **The same tuning rule for everyone, inside the DFN** (`validation/dfn_fair.py`). Each charger gets one setting, re-chosen on 12 DFN cells (the fastest that keeps the anode at +10 mV or more), and is then run on 40 other cells ([table](validation/dfn_fair_25C.md)):
 
@@ -122,7 +137,7 @@ The fixed margin is 1 minute quicker and reaches a little deeper. So the large g
 
 ### 3.3 When the charger can see inside (design tool, not a product)
 
-Fed with the model state instead of an estimate, the same governor charges the nominal cell at 25 °C in **48.7 min**, against 72.6 min for constant current of equal safety and 55.3 min for the best two-step charge found in the DFN. A generative-AI agent designed a fixed six-stage table that reaches **52.7 min** (section 4). These times are for the one nominal cell: they leave no room for cells that differ, so they cannot be compared with the 67.6 min above. Cold, weak-cooling and DFN replay tables: [`docs/DETAILS.md`](docs/DETAILS.md).
+Fed with the model state instead of an estimate, the same governor charges the nominal cell at 25 °C in **48.7 min**, against 72.6 min for the constant current matched to its time (it dips 3.6 mV below zero at 25 °C in MATLAB, so it is not quite safe, `results/summary.md`) and 55.3 min for the best two-step charge found in the DFN. A generative-AI agent designed a fixed six-stage table that reaches **52.7 min** (section 4). These times are for the one nominal cell: they leave no room for cells that differ, so they cannot be compared with the 67.6 min above. Cold, weak-cooling and DFN replay tables: [`docs/DETAILS.md`](docs/DETAILS.md).
 
 A digital charger also needs smaller gains than the continuous one: `loop_stability.m` finds the largest stable gain (38.6 at 25 °C, 13.4 at 0 °C) with the Control System Toolbox, and the 1 s charger uses 10 ([plot](docs/loop_nyquist.png)).
 
@@ -138,7 +153,7 @@ A digital charger also needs smaller gains than the continuous one: `loop_stabil
 - **Analyst** ([`ai/MARGIN-LOG.md`](ai/MARGIN-LOG.md)): asked to fix the weakest part, it traced the cost to the fixed margin, proposed the current-proportional one, and tested it. It also reports what failed: current pulses and filter tuning hardly helped, and its first attractive setting plated 1.5 % of new cells.
 - **Design agent in a loop** ([`ai/AGENT-LOG.md`](ai/AGENT-LOG.md)): wrote six-stage protocols with a physical reason for each, the `.m` evaluator scored them, it read the scores and wrote the next round (11 rounds, 37 candidates). It changed its own scoring tool to see every stage, and re-designed after a DFN replay showed that its "safe" tables plated.
 - **A fresh agent on a new question** ([`ai/cold/`](ai/cold/README.md)): 91.4 min at 10 °C in 24 tries. `bayesopt` needed 97.7 min or more even with 96. A plain stage-by-stage search that reads the same information reaches 93.6 min, and one try that cuts the governor's own current into six equal steps reaches 94.3 min (on the warm task 54.5 min, just under the safety limit at 9.4 mV, and 53.3 min with the agent's step edges), so most of the gap to `bayesopt` is the information, not the AI, and the agent's edge over simple engineering is small. These are single-nominal-cell tables.
-- **Reviewer:** separate AI sessions attacked the results and found real errors (a 1 s loop that oscillated in the cold, a weak baseline), which were fixed.
+- **Reviewer:** separate AI sessions attacked the results and found real errors (a 1 s loop that oscillated in the cold, a weak baseline), which were fixed. Every headline was attacked: the first version's "no cell plates" failed on 1000 new cells (4 plate at 25 °C), the agent's round-5 winner plated in the DFN, and in the DFN the current-following margin did no better than a fixed one. All three are reported here.
 
 Full account: [`ai/GENAI-USAGE.md`](ai/GENAI-USAGE.md).
 
@@ -146,7 +161,7 @@ Full account: [`ai/GENAI-USAGE.md`](ai/GENAI-USAGE.md).
 
 ## 5. What is new, and what is not
 
-Charging that holds an estimated anode potential is established research (Chu et al., *Applied Energy* 204, 2017; Couto et al., *IEEE TCST* 30, 2022), and a safety margin that grows with current is ordinary engineering reasoning about model error. What this project adds is a complete, scriptable Simulink build that runs in **free MATLAB Online**, a measured comparison of margin shapes on thousands of cells against fair opponents, and a logged account of generative AI doing engineering work, including its failures.
+Charging that holds an estimated anode potential is established research (Chu et al., *Applied Energy* 204, 2017; Couto et al., *IEEE TCST* 30, 2022), and a safety margin that grows with current is ordinary engineering reasoning about model error. What this project adds is a complete, scriptable Simulink build that runs in **free MATLAB Online**, a measured comparison of margin shapes on thousands of cells against fair opponents (with an honest null result in the physics model and a failure on worn cells), and a logged account of generative AI doing engineering work, including its failures.
 
 ## 6. Limits
 
@@ -163,7 +178,7 @@ MATLAB with Simulink; `fmincon`, `bayesopt` and one column of `loop_stability` n
 
 ```matlab
 addpath(genpath(pwd))
-run_tests                          % 24 checks (19 in Octave, which has no Simulink)
+run_tests                          % 24 checks, incl. Simulink vs MATLAB agreement (19 in Octave, which has no Simulink)
 build_observer_model               % FastChargeObserver.slx (worn cell, sensors only)
 open_system('FastChargeObserver'); observer_setup(); sim('FastChargeObserver');
 margin_study                       % the headline table (about 20 minutes)

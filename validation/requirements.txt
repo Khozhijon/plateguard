@@ -1,4 +1,4 @@
-pybamm>=25
+pybamm>=26.11,<27   # results were produced with 26.11
 matplotlib
 scipy
 numpy

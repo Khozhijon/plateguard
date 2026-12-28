@@ -23,7 +23,7 @@ m.Ah           = trapz(t, r.I) / 3600;
 [~, k] = min(r.margin); m.socAtMinMargin = r.SOC(k);   % where plating risk peaks
 [~, k] = max(r.TcC);    m.socAtTcMax     = r.SOC(k);   % where the cell is hottest
 % Feasible = meets every safety limit. Tolerances only cover solver noise
-% (0.5 mV and 0.25 K).
+% (0.5 mV on the anode margin, 0.25 K on temperature, 5 mV on Vmax).
 m.feasible = isfinite(m.tCharge_min) && m.Vmax <= p.lim.Vmax + 0.005 && ...
              m.TcMax_C <= p.lim.Tmax - 273.15 + 0.25 && ...
              m.marginMin_mV >= 1e3 * p.lim.margin - 0.5;

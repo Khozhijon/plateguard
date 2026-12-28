@@ -13,7 +13,7 @@ def cell(Tamb_C=25.0):
     """Nominal parameters of src/cell_params.m (LG M50)."""
     A = 0.065 * 1.58
     p = dict(A=A, ce=1000.0, Rohm=0.01448, Rsep=0.01400, EaR=1.5e4, Cc=62.0, Cs=6.0, Rc=1.9, Ru=6.0,
-             Tamb=273.15 + Tamb_C, C1=5.0, Vmax=4.2, Tmax=318.15, margin=0.010, Imax=15.0,
+             warmCredit=True, Tamb=273.15 + Tamb_C, C1=5.0, Vmax=4.2, Tmax=318.15, margin=0.010, Imax=15.0,
              n=dict(L=85.2e-6, R=5.86e-6, eps=0.75, cmax=33133.0, D=3.3e-14, k=6.48e-7,
                     sto0=0.0279, sto100=0.9014, EaD=3.0e4, Eak=3.5e4),
              p=dict(L=75.6e-6, R=5.22e-6, eps=0.665, cmax=63104.0, D=4.0e-15, k=3.42e-6,
@@ -55,9 +55,11 @@ def spm(x, I, p, rates=True):
     """x = [cn(10), cp(10), Tc, Ts]; I > 0 charges. Returns (dx, outputs)."""
     n, q = p["n"], p["p"]
     cn, cp, Tc, Ts = x[:N], x[N:2 * N], x[2 * N], x[2 * N + 1]
-    Dn = n["D"] * arrh(n["EaD"], Tc)
-    Dp = q["D"] * arrh(q["EaD"], Tc)
+    fn, fq = arrh(n["EaD"], Tc), arrh(q["EaD"], Tc)
     fr = arrh(-p["EaR"], Tc)
+    if not p["warmCredit"]:                 # as in src/spm_cell.m: no credit for a warm cell
+        fn, fq, fr = min(fn, 1.0), min(fq, 1.0), max(fr, 1.0)
+    Dn, Dp = n["D"] * fn, q["D"] * fq
     Nn, Np = I / (n["S"] * F), -I / (q["S"] * F)
     sn = min(max((cn[-1] + 0.5 * n["dr"] * Nn / Dn) / n["cmax"], 1e-6), 1 - 1e-6)
     sp = min(max((cp[-1] + 0.5 * q["dr"] * Np / Dp) / q["cmax"], 1e-6), 1 - 1e-6)
@@ -82,12 +84,14 @@ class Charger:
     """Estimator + plating-aware governor, one call per second.
 
     back-off = bo_V + bo_frac * (modelled interface resistance) * current
+    cap      = True adds the third filter state g, a gain on the anode surface area
+               (lost capacity), as in src/observer_step.m with pr.capState = 1.
     table    = (soc_breaks, c_rates) turns it into a fixed-table charger
                (coulomb counting and a 4.2 V limit, no plating feedback).
     """
 
-    def __init__(self, p, bo_V=0.009, bo_frac=0.35, soc0=0.10, table=None):
-        self.p, self.bo_V, self.bo_frac, self.table = p, bo_V, bo_frac, table
+    def __init__(self, p, bo_V=0.009, bo_frac=0.35, soc0=0.10, table=None, cap=False, g0=1.0):
+        self.p, self.bo_V, self.bo_frac, self.table, self.cap = p, bo_V, bo_frac, table, cap
         n, q = p["n"], p["p"]
         sn = n["sto0"] + soc0 * (n["sto100"] - n["sto0"])
         sp = q["sto0"] + soc0 * (q["sto100"] - q["sto0"])
@@ -96,6 +100,37 @@ class Charger:
         self.d = np.zeros(2)                       # [anode lithium offset, extra resistance]
         self.P = np.diag([0.03 ** 2, 0.005 ** 2])
         self.I = 0.0
+        self.g, self.c0 = 1.0, sn * n["cmax"]
+        if cap:
+            self.d = np.array([0.0, 0.0, g0])       # [ds, dR, g]; g0 = value carried over from the last charge
+            self.g = g0
+            self.P = np.diag([0.03 ** 2, 0.005 ** 2, 0.1 ** 2])
+
+    def _capped(self, ds, g):
+        """State and parameters with the anode surface area divided by g (lost capacity)."""
+        p = self.p
+        x = self._shifted(ds)
+        x[:N] += (g - 1.0) * (self.x[:N] - self.c0)
+        return x, {**p, "n": {**p["n"], "S": p["n"]["S"] / g}}
+
+    def _capacity_update(self, I_meas, V_meas):
+        """Three-state Kalman filter; returns the output dictionary of the corrected model."""
+        P = self.P + np.diag([2e-7, 2e-8, 1e-9])
+        ds, dR, g = self.d
+        outs = []
+        for dds, dg in ((0.0, 0.0), (1e-3, 0.0), (0.0, 1e-2)):
+            x, pe = self._capped(ds + dds, g + dg)
+            outs.append(spm(x, I_meas, pe, False)[1]["V"])
+        y0, y1, y3 = outs
+        H = np.array([(y1 - y0) / 1e-3, I_meas, (y3 - y0) / 1e-2])
+        K = P @ H / (H @ P @ H + 0.008 ** 2)
+        ds, dR, g = self.d + K * (V_meas - (y0 + I_meas * dR))
+        self.d = np.array([min(max(ds, -0.08), 0.08), min(max(dR, -0.02), 0.04), min(max(g, 1.0), 1.4)])
+        P = (np.eye(3) - np.outer(K, H)) @ P
+        self.P = 0.5 * (P + P.T)
+        self.g = self.d[2]
+        x, pe = self._capped(self.d[0], self.d[2])
+        return spm(x, I_meas, pe, False)[1]
 
     def _shifted(self, ds):
         n, q = self.p["n"], self.p["p"]
@@ -118,6 +153,8 @@ class Charger:
             eT = Ts_meas - self.x[2 * N + 1]
             self.x[2 * N] += 0.05 * eT
             self.x[2 * N + 1] += 0.30 * eT
+            if self.cap:
+                return self._govern(I_meas, V_meas, self._capacity_update(I_meas, V_meas))
             P = self.P + np.diag([2e-7, 2e-8])
             ds, dR = self.d
             y0 = spm(self._shifted(ds), I_meas, p, False)[1]
@@ -128,17 +165,25 @@ class Charger:
             self.d = np.array([min(max(ds, -0.08), 0.08), min(max(dR, -0.02), 0.04)])
             P = (np.eye(2) - np.outer(K, H)) @ P
             self.P = 0.5 * (P + P.T)
-            y = spm(self._shifted(self.d[0]), I_meas, p, False)[1]
-            margin = y["margin"] - I_meas * max(self.d[1], 0.0)
-            Tc = self.x[2 * N]
-            R = p["Rsep"] * arrh(-p["EaR"], Tc)
-            dI = min(0.02 * (min(3 * p["C1"], p["Imax"]) - self.I),
-                     10.0 * (p["Vmax"] - V_meas),
-                     1.0 * (p["Tmax"] - 0.7 - Tc),
-                     10.0 * (margin - p["margin"] - self.bo_V - self.bo_frac * R * self.I))
+            return self._govern(I_meas, V_meas, spm(self._shifted(self.d[0]), I_meas, p, False)[1])
         else:
             breaks, rates = self.table
             k = max(np.searchsorted(breaks, self._soc(self.x), side="right") - 1, 0)
             dI = min(0.02 * (min(rates[k] * p["C1"], p["Imax"]) - self.I), 10.0 * (p["Vmax"] - V_meas))
+        self.I = max(0.0, self.I + dI)
+        return self.I
+
+    def _govern(self, I_meas, V_meas, y):
+        p = self.p
+        margin = y["margin"] - I_meas * max(self.d[1], 0.0)
+        Tc = self.x[2 * N]
+        fr = arrh(-p["EaR"], Tc)
+        if not p["warmCredit"]:
+            fr = max(fr, 1.0)
+        R = p["Rsep"] * fr
+        dI = min(0.02 * (min(3 * p["C1"], p["Imax"]) - self.I),
+                 10.0 * (p["Vmax"] - V_meas),
+                 1.0 * (p["Tmax"] - 0.7 - Tc),
+                 10.0 * (margin - p["margin"] - self.bo_V - self.bo_frac * R * self.I))
         self.I = max(0.0, self.I + dI)
         return self.I

@@ -11,6 +11,9 @@ function r = sim_charge_feedback(pr, pTrue, pModel, mode, socErr, noise)
 %   The run ends when 0.7 of the model capacity has been delivered (the same
 %   charge in every mode), so charge times are comparable.
 
+if (isfield(pr, 'g0') && pr.g0 ~= 1) || (isfield(pr, 'stopByG') && pr.stopByG)
+    error('sim_charge_feedback:wearMemory', 'The remembered wear estimate (g0, stopByG) is only in fleet_sim.');
+end
 dt   = 1;                          % controller period [s]
 pr   = sampled_gains(pr);          % a 1 s loop needs smaller gains
 tMax = 21600;                      % cold charges take close to 3 h
@@ -18,8 +21,8 @@ N    = pTrue.N;
 sd   = [0.02; 0.003; 0.3];         % sensor noise: A, V, K
 
 x = init_state(pTrue, 0.10 + socErr); x = x(1:2*N+2);
-zm = observer_init(pModel, 0.10);
-I = 0; Q = 0; Qend = 0.7 * pModel.Q_Ah * 3600;
+zm = observer_init(pModel, 0.10, isfield(pr, 'capState') && pr.capState);
+I = 0; Q = 0; Qend = 0.7 * pModel.Q_Ah * 3600 * pr.QendScale;
 n = tMax / dt;
 T = zeros(n, 1); Iv = T; mv = T; me = T; Tv = T;
 
@@ -38,6 +41,7 @@ for k = 1:n
             [~, ys] = spm_cell(xm, meas(1), pModel);
         case 'observer'
             [zm, ys] = observer_step(zm, meas, pModel, dt);
+            ys(3) = ys(3) - pr.boD * abs(zm(2*pModel.N+3));   % less margin trusted while the offset is large
         case 'table'
             xm = zm(1:2*N+2);
             xm = xm + dt * spm_cell(xm, meas(1), pModel);

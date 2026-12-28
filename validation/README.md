@@ -21,6 +21,16 @@ python closed_loop_dfn.py 40 25     # cells, coolant temperature
 python closed_loop_dfn.py 20 10
 ```
 
+## Worn cells: the capacity state against a DFN it does not model
+
+The filter's third state wears a cell in one way only (less anode surface). The DFN cells here are worn by removing active material, adding resistance and losing lithium (`dfn_ageing_25C.md`); `dfn_carry.py` then charges each cell three times with the wear estimate remembered (`dfn_carry_25C.md`), and `dfn_control.py` gives the two-state charger exactly the same charge (`dfn_control_25C.md`). The stop rule was added after the first result, chosen on the design model, and then run once here.
+
+```
+python dfn_ageing.py 20 25      # cells, coolant temperature
+python dfn_carry.py 3 25        # charges in a row
+python dfn_control.py 25
+```
+
 The tables below this section are about the **designed current profiles** of the nominal cell, replayed open loop.
 
 ## What this does and does not show

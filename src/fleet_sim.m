@@ -25,17 +25,28 @@ socErr = pick(@(c) c{2});
 [cn, cp] = rested(q, 0.10 + socErr);      Tc = p.th.Tamb * ones(1, M); Ts = Tc;
 [mn, mp] = rested(p, 0.10 * ones(1, M));  Uc = Tc;                     Us = Tc;
 ds = zeros(1, M); dR = ds;
+cap = isfield(pr, 'capState') && pr.capState;            % optional third filter state: anode surface-area gain g
+g = ones(1, M) .* pr.g0(:)'; mn0 = mn; P13 = zeros(1, M); P23 = P13; P33 = 0.1^2 * ones(1, M);
 P11 = 0.03^2 * ones(1, M); P12 = zeros(1, M); P22 = 0.005^2 * ones(1, M);
 kD = (p.n.eps * p.n.L) / (p.p.eps * p.p.L);
 
-I = zeros(1, M); Q = I; Qend = 0.7 * p.Q_Ah * 3600;
+I = zeros(1, M); Q = I; Qend = 0.7 * p.Q_Ah * 3600 * pr.QendScale(:)';   % scalar, or one target per cell
 done = false(1, M); tEnd = inf(1, M); worst = inf(1, M);
+shift = 0; if isfield(pr, 'noiseShift'), shift = pr.noiseShift; end
 brk = pr.socBreak(:); rates = pr.cRate(:);
 
 for k = 1:tMax
     [V, soc, margin, dcn, dcp, dTc, dTs] = fleet_cell(cn, cp, Tc, Ts, I, q);
-    w  = sd .* noise(mod(k - 1, size(noise, 1)) + 1, :)';
-    Im = I + w(1); Vm = V + w(2); Tm = Ts + w(3);
+    if shift == 0
+        w = sd .* noise(mod(k - 1, size(noise, 1)) + 1, :)';        % one sequence for all cells
+        Im = I + w(1); Vm = V + w(2); Tm = Ts + w(3);
+    else                                                              % each cell its own offset into the sequence
+        wk = noise(mod(k - 1 + shift * (0:M - 1), size(noise, 1)) + 1, :);
+        Im = I + sd(1) * wk(:, 1)'; Vm = V + sd(2) * wk(:, 2)'; Tm = Ts + sd(3) * wk(:, 3)';
+    end
+    if isfield(pr, 'bias')          % systematic sensor errors (robust_extra.m); zero by default
+        Im = Im + pr.bias(1) * I; Vm = Vm + pr.bias(2); Tm = Tm + pr.bias(3);
+    end
 
     if strcmp(mode, 'ideal')
         ysV = V; ysSoc = soc; ysM = margin; ysT = Tc;
@@ -46,21 +57,51 @@ for k = 1:tMax
             eT = Tm - Us;
             Uc = Uc + 0.05 * eT; Us = Us + 0.30 * eT;
             P11 = P11 + 2e-7 * dt; P22 = P22 + 2e-8 * dt;
-            y0 = fleet_cell(mn + ds * p.n.cmax, mp - ds * p.n.cmax * kD, Uc, Us, Im, p);
-            ds1 = ds + 1e-3;
-            y1 = fleet_cell(mn + ds1 * p.n.cmax, mp - ds1 * p.n.cmax * kD, Uc, Us, Im, p);
-            H1 = (y1 - y0) / 1e-3; H2 = Im;
-            PH1 = P11 .* H1 + P12 .* H2; PH2 = P12 .* H1 + P22 .* H2;
-            S  = H1 .* PH1 + H2 .* PH2 + 0.008^2;
-            K1 = PH1 ./ S; K2 = PH2 ./ S;
-            innov = Vm - (y0 + Im .* dR);
-            ds = min(max(ds + K1 .* innov, -0.08), 0.08);
-            dR = min(max(dR + K2 .* innov, -0.02), 0.04);
-            P11 = P11 - K1 .* PH1;
-            P12 = P12 - 0.5 * (K1 .* PH2 + K2 .* PH1);
-            P22 = P22 - K2 .* PH2;
-            [~, ysSoc, ysM] = fleet_cell(mn + ds * p.n.cmax, mp - ds * p.n.cmax * kD, Uc, Us, Im, p);
-            ysV = Vm; ysM = ysM - Im .* max(dR, 0); ysT = Uc;
+            if ~cap
+                y0 = fleet_cell(mn + ds * p.n.cmax, mp - ds * p.n.cmax * kD, Uc, Us, Im, p);
+                ds1 = ds + 1e-3;
+                y1 = fleet_cell(mn + ds1 * p.n.cmax, mp - ds1 * p.n.cmax * kD, Uc, Us, Im, p);
+                H1 = (y1 - y0) / 1e-3; H2 = Im;
+                PH1 = P11 .* H1 + P12 .* H2; PH2 = P12 .* H1 + P22 .* H2;
+                S  = H1 .* PH1 + H2 .* PH2 + 0.008^2;
+                K1 = PH1 ./ S; K2 = PH2 ./ S;
+                innov = Vm - (y0 + Im .* dR);
+                ds = min(max(ds + K1 .* innov, -0.08), 0.08);
+                dR = min(max(dR + K2 .* innov, -0.02), 0.04);
+                P11 = P11 - K1 .* PH1;
+                P12 = P12 - 0.5 * (K1 .* PH2 + K2 .* PH1);
+                P22 = P22 - K2 .* PH2;
+                [~, ysSoc, ysM] = fleet_cell(mn + ds * p.n.cmax, mp - ds * p.n.cmax * kD, Uc, Us, Im, p);
+                ysV = Vm; ysM = ysM - Im .* max(dR, 0) - pr.boD * abs(ds); ysT = Uc;
+            else
+                P33 = P33 + pr.QcapG * dt;
+                pe = p; pe.n.S = p.n.S ./ g;
+                mne = mn + ds * p.n.cmax + (g - 1) .* (mn - mn0);
+                y0 = fleet_cell(mne, mp - ds * p.n.cmax * kD, Uc, Us, Im, pe);
+                ds1 = ds + 1e-3;
+                y1 = fleet_cell(mn + ds1 * p.n.cmax + (g - 1) .* (mn - mn0), mp - ds1 * p.n.cmax * kD, Uc, Us, Im, pe);
+                g1 = g + 1e-2; pe1 = p; pe1.n.S = p.n.S ./ g1;
+                y3 = fleet_cell(mn + ds * p.n.cmax + (g1 - 1) .* (mn - mn0), mp - ds * p.n.cmax * kD, Uc, Us, Im, pe1);
+                H1 = (y1 - y0) / 1e-3; H2 = Im; H3 = (y3 - y0) / 1e-2;
+                PH1 = P11 .* H1 + P12 .* H2 + P13 .* H3;
+                PH2 = P12 .* H1 + P22 .* H2 + P23 .* H3;
+                PH3 = P13 .* H1 + P23 .* H2 + P33 .* H3;
+                S  = H1 .* PH1 + H2 .* PH2 + H3 .* PH3 + 0.008^2;
+                K1 = PH1 ./ S; K2 = PH2 ./ S; K3 = PH3 ./ S;
+                innov = Vm - (y0 + Im .* dR);
+                ds = min(max(ds + K1 .* innov, -0.08), 0.08);
+                dR = min(max(dR + K2 .* innov, -0.02), 0.04);
+                g  = min(max(g + K3 .* innov, 1), pr.gMax);
+                P11 = P11 - K1 .* PH1;
+                P12 = P12 - 0.5 * (K1 .* PH2 + K2 .* PH1);
+                P13 = P13 - 0.5 * (K1 .* PH3 + K3 .* PH1);
+                P22 = P22 - K2 .* PH2;
+                P23 = P23 - 0.5 * (K2 .* PH3 + K3 .* PH2);
+                P33 = P33 - K3 .* PH3;
+                pe = p; pe.n.S = p.n.S ./ g;
+                [~, ysSoc, ysM] = fleet_cell(mn + ds * p.n.cmax + (g - 1) .* (mn - mn0), mp - ds * p.n.cmax * kD, Uc, Us, Im, pe);
+                ysV = Vm; ysM = ysM - Im .* max(dR, 0) - pr.boD * abs(ds); ysT = Uc;
+            end
         else
             [ysV, ysSoc, ysM] = fleet_cell(mn, mp, Uc, Us, Im, p);
             ysT = Uc;
@@ -71,12 +112,17 @@ for k = 1:tMax
     worst(~done) = min(worst(~done), margin(~done));
     cn = cn + dt * dcn; cp = cp + dt * dcp; Tc = Tc + dt * dTc; Ts = Ts + dt * dTs;
     Q = Q + I * dt;
-    newly = ~done & Q >= Qend;
+    counted = Q * (1 + pr.bias(1));   % the charger counts charge with its own current sensor
+    full = counted >= Qend;
+    if pr.stopByG, full = counted >= Qend ./ g; end
+    if pr.stopSoc > 0 && k > 1, full = full | socSeen >= pr.stopSoc; end
+    newly = ~done & full;
     tEnd(newly) = k * dt / 60;
     done = done | newly;
     if all(done), break; end
 
     % charger_law, one column per cell
+    socSeen = ysSoc;
     stage = 1 + sum(ysSoc >= reshape(brk(2:end), [], 1), 1);
     Ilim = min(reshape(rates(stage), 1, M) * p.C1, p.lim.Imax);
     fr = exp(p.EaR / p.Rg * (1 ./ ysT - 1 / p.Tref));
@@ -93,6 +139,8 @@ end
 
 r.time_min = tEnd(:);
 r.marginMin_mV = 1e3 * worst(:);
+r.Q_share = Q(:) / (0.7 * p.Q_Ah * 3600);   % charge delivered, share of the usual target
+r.g = g(:);                  % wear estimate at the end of the charge (1 without the capacity state)
 end
 
 function [cn, cp] = rested(p, soc)

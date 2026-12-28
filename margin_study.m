@@ -6,7 +6,7 @@ function margin_study()
 %   2. Tune the two simple opponents the same way, one table per temperature:
 %      a constant current, and the AI's six-stage table slowed by one factor.
 %   3. Test everything on cells 1481-2480, which played no part in 1 or 2.
-%   Writes results/margin_study.md. About 15 minutes.
+%   Writes results/margin_study.md. About 15 to 20 minutes (longer than one MATLAB Online basic session; run on a desktop).
 root = fileparts(mfilename('fullpath'));
 addpath(fullfile(root, 'src'));
 noise = sensor_noise(4000);
@@ -31,9 +31,10 @@ for a = 38:2:60
     out('| %d mV | %.1f / %.1f | %.1f / %.1f |\n', a, t(1), w(1), t(2), w(2));
     if ok, break; end
 end
+if ~ok, error('margin_study:noSafeConstant', 'No constant back-off up to %d mV keeps the tuning cells safe.', a); end
 constBest = a;
 % current-proportional: grid, keep the quickest safe one
-best = inf;
+best = inf; propBest = [];
 for b0 = [6 9 12 15]
     for f = [0.25 0.30 0.35 0.40 0.45]
         [ok, t, w] = try_both(gov(b0, f), tune, pk, noise);
@@ -41,6 +42,7 @@ for b0 = [6 9 12 15]
         if ok && t(1) < best, best = t(1); propBest = [b0 f]; end
     end
 end
+if isempty(propBest), error('margin_study:noSafeSetting', 'No current-proportional setting keeps the tuning cells safe.'); end
 out('\nChosen: constant **%d mV**; current-proportional **%d mV + %.2f R I**.\n\n', constBest, propBest);
 
 out('## 1000 unseen cells\n\n| Coolant | Charger | Median time [min] | Slowest [min] | Cells that plate | Worst anode potential [mV] |\n|---|---|---|---|---|---|\n');
@@ -88,6 +90,9 @@ while lo < hi
     if min(r.marginMin_mV) >= 2, hi = mid; else, lo = mid + 1; end
 end
 x = values(lo);
+if min(fleet_sim(make(x), cells, p, 'table', noise).marginMin_mV) < 2
+    warning('margin_study:noSafeValue', 'No value in the list keeps the worst cell above 2 mV; returning the last one.');
+end
 end
 
 function s = tool_name()

@@ -72,13 +72,18 @@ nPass = check(nPass, f1.marginMin_mV > 0 && f1.time_min < 0.85 * k1.time_min, ..
 % 11. The vectorised fleet simulator gives the scalar simulator's numbers
 noise = sensor_noise(4000);
 cells = test_cells(p, 3);
-fl = fleet_sim(pf, cells, p, 'observer', noise);
+pfD = pf; pfD.boD = 1.5; pfD.QendScale = 0.9;          % also the worn-cell options
+pfC = pf; pfC.capState = 1;                            % and the capacity state
+q1 = cells{1}{1}; q1.n.S = 0.88 * q1.n.S; cells{1}{1} = q1;   % one worn cell
 same = true;
-for j = 1:3
-    s1 = sim_charge_feedback(pf, cells{j}{1}, p, 'observer', cells{j}{2}, noise);
-    same = same && abs(s1.time_min - fl.time_min(j)) < 1e-9 && abs(s1.marginMin_mV - fl.marginMin_mV(j)) < 1e-6;
+for pp = {pf, pfD, pfC}
+    fl = fleet_sim(pp{1}, cells, p, 'observer', noise);
+    for j = 1:3
+        s1 = sim_charge_feedback(pp{1}, cells{j}{1}, p, 'observer', cells{j}{2}, noise);
+        same = same && abs(s1.time_min - fl.time_min(j)) < 1e-9 && abs(s1.marginMin_mV - fl.marginMin_mV(j)) < 1e-6;
+    end
 end
-nPass = check(nPass, same, 'fleet_sim = sim_charge_feedback on 3 cells');
+nPass = check(nPass, same, 'fleet_sim = sim_charge_feedback on 3 cells (also with boD, QendScale and the capacity state)');
 
 % 12. Simulink models give the same answer as the MATLAB paths (MATLAB only)
 if ~exist('OCTAVE_VERSION', 'builtin') && exist('sim', 'builtin') + exist('sim', 'file') > 0

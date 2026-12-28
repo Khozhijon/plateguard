@@ -26,6 +26,15 @@ pr.boP = 0.003;  % [V]  plating-margin back-off
 % of the model) * I. For a charger that only estimates the anode potential,
 % see margin_study.m. Zero when the governor sees the true state.
 pr.boF = 0;      % [-]
+pr.boD = 0;      % [V per unit of lithium offset] extra back-off while the estimator is unsure (worn cells), boD*|ds|; 0 = off
+pr.QendScale = 1; % [-] charge target as a share of the model capacity (1 = the model cell; <1 for a worn cell)
+pr.capState = 0;  % 1 = third filter state: gain g on the anode surface area (lost capacity); 0 = off (headline results)
+pr.QcapG = 1e-9;   % [1/s] how fast g may wander (random walk variance per second)
+pr.gMax = 1.4;      % [-] largest anode-area gain the filter accepts
+pr.g0 = 1;          % gain the charge starts from: 1, or the value the previous charge ended with (r.g)
+pr.stopByG = 0;     % 1 = stop at QendScale*0.7*Q/g: the same share of what the worn cell can hold (needs capState)
+pr.stopSoc = 0;     % > 0: also stop when the estimator's own state of charge reaches this (0 = off)
+pr.bias = [0 0 0];  % sensor errors for fleet_sim studies: [current gain error, voltage offset V, temperature offset K]
 pr.enV = 1; pr.enT = 0; pr.enP = 0;
 
 switch lower(kind)
